@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Pulse | Employee Management</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">OFFICE PULSE</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/all_emp">View All</a>
+            <a href="/add_emp">Add Employee</a>
+            <a href="/mark_attendance">Mark Attendance</a>
+            <a href="/attendance_logs">Logs</a>
+            <a href="/remove_emp">Remove</a>
+            <a href="/filter_emp">Filter</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Dynamic Workforce Management</h1>
+            <p>Empower your organization with real-time employee insights and seamless administration.</p>
+        </div>
+
+        <div class="card-grid">
+            <a href="/all_emp" style="text-decoration: none;">
+                <div class="glass-card">
+                    <h2>View Employees</h2>
+                    <p>Total access to your workforce directory with advanced details.</p>
+                </div>
+            </a>
+            <a href="/add_emp" style="text-decoration: none;">
+                <div class="glass-card">
+                    <h2>Add Talent</h2>
+                    <p>Onboard new members into your departments effortlessly.</p>
+                </div>
+            </a>
+            <a href="/remove_emp" style="text-decoration: none;">
+                <div class="glass-card">
+                    <h2>Manage Dept</h2>
+                    <p>Optimize your team structure by managing exits and updates.</p>
+                </div>
+            </a>
+            <a href="/mark_attendance" style="text-decoration: none;">
+                <div class="glass-card">
+                    <h2>Attendance</h2>
+                    <p>Mark presence and punch times for the entire team.</p>
+                </div>
+            </a>
+            <a href="/attendance_logs" style="text-decoration: none;">
+                <div class="glass-card">
+                    <h2>Presence Logs</h2>
+                    <p>Track history and filter logs by date or name.</p>
+                </div>
+            </a>
+            <a href="/filter_emp" style="text-decoration: none;">
+                <div class="glass-card">
+                    <h2>Advanced Search</h2>
+                    <p>Search employees by role, name, or location.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

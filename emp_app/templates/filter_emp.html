@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter Employees | Office Pulse</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">OFFICE PULSE</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/all_emp">View All</a>
+            <a href="/add_emp">Add Employee</a>
+            <a href="/remove_emp">Remove</a>
+            <a href="/filter_emp">Filter</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-bottom: 2rem;">Deep Insight Search</h1>
+        
+        <div class="form-container">
+            <form action="/filter_emp" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Employee Name (Partial or Full)</label>
+                    <input type="text" name="name" placeholder="Enter name...">
+                </div>
+                <div class="form-group">
+                    <label>Department Name</label>
+                    <input type="text" name="dept" placeholder="Enter department...">
+                </div>
+                <div class="form-group">
+                    <label>Role Detail</label>
+                    <input type="text" name="role" placeholder="Enter role...">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Execute Search</button>
+            </form>
+        </div>
+        <div style="margin-top: 1rem; text-align: center;">
+            <a href="/" class="btn" style="color: var(--text-dim);">Clear Filters</a>
+        </div>
+    </div>
+</body>
+</html>

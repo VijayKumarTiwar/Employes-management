@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Employee | Office Pulse</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">OFFICE PULSE</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/all_emp">View All</a>
+            <a href="/add_emp">Add Employee</a>
+            <a href="/remove_emp">Remove</a>
+            <a href="/filter_emp">Filter</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-bottom: 2rem;">Manage Team Composition</h1>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Department</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp in emps %}
+                    <tr>
+                        <td>{{ emp.first_name }}</td>
+                        <td>{{ emp.last_name }}</td>
+                        <td>{{ emp.dept.name }}</td>
+                        <td>{{ emp.role.name }}</td>
+                        <td>
+                            <a href="/remove_emp/{{emp.id}}" class="btn btn-danger" onclick="return confirm('Are you sure you want to remove this employee?')">Remove</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem;">No employees to manage.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="/" class="btn btn-primary">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

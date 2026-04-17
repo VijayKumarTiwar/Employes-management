@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee | Office Pulse</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">OFFICE PULSE</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/all_emp">View All</a>
+            <a href="/add_emp">Add Employee</a>
+            <a href="/remove_emp">Remove</a>
+            <a href="/filter_emp">Filter</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-bottom: 2rem;">Onboard New Talent</h1>
+        
+        <div class="form-container">
+            <form action="/add_emp" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" required value="{{ first_name }}">
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" required value="{{ last_name }}">
+                </div>
+                <div class="form-group">
+                    <label>Salary</label>
+                    <input type="number" name="salary" required value="{{ salary }}">
+                </div>
+                <div class="form-group">
+                    <label>Bonus</label>
+                    <input type="number" name="bonus" required value="{{ bonus }}">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" required value="{{ phone }}">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="dept" required>
+                        <option value="" disabled selected>Select Department</option>
+                        {% for dept in depts %}
+                        <option value="{{ dept.id }}">{{ dept.name }} ({{ dept.location }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select name="role" required>
+                        <option value="" disabled selected>Select Role</option>
+                        {% for role in roles %}
+                        <option value="{{ role.id }}">{{ role.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Employee Profile</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Logs | Office Pulse</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-Present { background: rgba(0, 255, 123, 0.2); color: #00ff7b; border: 1px solid rgba(0, 255, 123, 0.3); }
+        .status-Absent { background: rgba(255, 0, 124, 0.2); color: #ff007c; border: 1px solid rgba(255, 0, 124, 0.3); }
+        .status-Late { background: rgba(255, 230, 0, 0.2); color: #ffe600; border: 1px solid rgba(255, 230, 0, 0.3); }
+        .status-On-Leave { background: rgba(0, 210, 255, 0.2); color: #00d2ff; border: 1px solid rgba(0, 210, 255, 0.3); }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">OFFICE PULSE</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/all_emp">View All</a>
+            <a href="/mark_attendance">Mark Attendance</a>
+            <a href="/attendance_logs">Logs</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-bottom: 2rem;">Presence History Logs</h1>
+        
+        <div class="glass-card" style="margin-bottom: 2rem; padding: 1.5rem;">
+            <form action="/attendance_logs" method="get" style="display: flex; gap: 1rem; align-items: flex-end; justify-content: center;">
+                <div style="flex-grow: 0;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-dim);">Filter by Date</label>
+                    <input type="date" name="date" value="{{ date_filter }}" style="width: auto;">
+                </div>
+                <button type="submit" class="btn btn-primary">Filter History</button>
+                {% if date_filter %}
+                <a href="/attendance_logs" class="btn" style="background: rgba(255,255,255,0.1);">Clear</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Employee</th>
+                        <th>Status</th>
+                        <th>Punch In</th>
+                        <th>Punch Out</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.date }}</td>
+                        <td>{{ log.employee.first_name }} {{ log.employee.last_name }}</td>
+                        <td>
+                            <span class="status-badge status-{{ log.status|yesno:'Present,Absent,Late,On-Leave'|default:log.status|slugify }}">
+                                {{ log.status }}
+                            </span>
+                        </td>
+                        <td>{{ log.punch_in|default:"--" }}</td>
+                        <td>{{ log.punch_out|default:"--" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem;">No attendance records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
